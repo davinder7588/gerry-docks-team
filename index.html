@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the team behind the Gerry's Docks capstone project.">
+  <title>Gerry's Docks | Project Team</title>
+  <style>
+    :root {
+      --navy: #102f46;
+      --blue: #287fa3;
+      --teal: #4d9c9c;
+      --gold: #c99555;
+      --paper: #f5f7f6;
+      --white: #fff;
+      --ink: #263238;
+      --muted: #60717a;
+      --line: #dbe5e4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: auto; }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background: radial-gradient(circle at 90% 10%, #276d8d 0, transparent 30%),
+                  linear-gradient(135deg, #0c2940, #123f5b);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: 60px;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 60px rgba(255,255,255,.025), 0 0 0 120px rgba(255,255,255,.018);
+    }
+    nav {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 82px;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 750; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    nav a { color: #d7e6eb; text-decoration: none; font-size: 14px; }
+    .hero { position: relative; z-index: 1; padding: 90px 0 105px; }
+    .eyebrow, .label {
+      margin: 0 0 15px;
+      color: #e7b66f;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+    h1 span { color: #8dc9d2; }
+    .hero-copy {
+      max-width: 670px;
+      margin: 28px 0 0;
+      color: #d5e3e8;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .label { color: var(--blue); margin-bottom: 10px; }
+    h2 { margin: 0; color: var(--navy); font-size: clamp(34px, 4vw, 48px); letter-spacing: -.04em; }
+    .intro > p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+
+    .team { padding: 82px 0 96px; }
+    .section-title { margin-bottom: 38px; text-align: center; }
+    .section-title p:last-child { margin: 12px 0 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 410px;
+      padding: 30px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(19,59,75,.06);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--teal), var(--gold));
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      color: white;
+      background: var(--navy);
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .number { color: #a6b4b8; font-size: 12px; font-weight: 800; letter-spacing: .15em; }
+    h3 { margin: 24px 0 6px; color: var(--navy); font-size: 24px; }
+    .role {
+      margin: 0 0 18px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .work { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 22px 0 28px; padding: 0; list-style: none; }
+    .tags li { padding: 7px 10px; color: var(--navy); background: #edf5f5; font-size: 12px; font-weight: 700; }
+    .linkedin, .pending {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      margin-top: auto;
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .linkedin { color: #0a66c2; }
+    .linkedin:hover, .linkedin:focus { text-decoration: underline; }
+    .linkedin svg, .pending svg { width: 20px; height: 20px; fill: currentColor; }
+    .pending { color: #929fa3; }
+
+    footer { color: #bed2da; background: var(--navy); }
+    footer .wrap { min-height: 105px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer p { margin: 0; font-size: 13px; }
+
+    @media (max-width: 700px) {
+      nav { height: 72px; }
+      nav > a { display: none; }
+      .hero { padding: 70px 0 80px; }
+      .intro { grid-template-columns: 1fr; gap: 24px; padding: 60px 0; }
+      .team { padding: 65px 0 75px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 390px; padding: 26px; }
+      footer .wrap { flex-direction: column; justify-content: center; padding: 25px 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <nav class="wrap">
+      <div class="brand"><span class="mark">GD</span><span>Gerry's Docks</span></div>
+      <a href="#team">Meet the team</a>
+    </nav>
+    <div class="hero wrap">
+      <p class="eyebrow">SAIT Software Development Capstone</p>
+      <h1>The team behind<br><span>Gerry's Docks</span></h1>
+      <p class="hero-copy">We combined frontend, backend, database, cloud, and AI skills to build a responsive product catalogue and quote-management web application.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap" aria-labelledby="project-heading">
+      <div>
+        <p class="label">Our project</p>
+        <h2 id="project-heading">One connected solution</h2>
+      </div>
+      <p>Gerry's Docks helps customers explore dock products and accessories, submit customized quote requests, and connect with the business. A secure admin experience supports product and customer-request management.</p>
+    </section>
+
+    <section class="team wrap" id="team" aria-labelledby="team-heading">
+      <div class="section-title">
+        <p class="label">Work division</p>
+        <h2 id="team-heading">Meet our team</h2>
+        <p>Four contributors working across one shared product.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><span class="avatar">AK</span><span class="number">01</span></div>
+          <h3>Anmol Kanwar</h3>
+          <p class="role">Backend &amp; Cloud Deployment</p>
+          <p class="work">Developed backend services, connected the application components, and managed cloud deployment for the finished web application.</p>
+          <ul class="tags"><li>Backend APIs</li><li>Cloud Deployment</li><li>Integration</li></ul>
+          <a class="linkedin" href="https://www.linkedin.com/in/anmol-kanwar-9904662b9" target="_blank" rel="noopener noreferrer" aria-label="Open Anmol Kanwar's LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.2H3.2V21h3.3V8.2ZM4.85 3a1.93 1.93 0 1 0 0 3.86A1.93 1.93 0 0 0 4.85 3ZM21 13.66c0-3.85-2.06-5.64-4.8-5.64a4.14 4.14 0 0 0-3.75 2.06V8.2H9.14V21h3.31v-6.34c0-1.67.32-3.29 2.39-3.29 2.04 0 2.06 1.91 2.06 3.4V21H21v-7.34Z"/></svg>
+            View LinkedIn profile
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="avatar">DS</span><span class="number">02</span></div>
+          <h3>Davinderdeep Singh</h3>
+          <p class="role">Database Development</p>
+          <p class="work">Designed and implemented the project database, organized application data, and supported reliable data storage and retrieval.</p>
+          <ul class="tags"><li>Database Design</li><li>Firestore</li><li>Data Structure</li></ul>
+          <a class="linkedin" href="https://www.linkedin.com/in/davinderdeep-singh-480643336" target="_blank" rel="noopener noreferrer" aria-label="Open Davinderdeep Singh's LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.2H3.2V21h3.3V8.2ZM4.85 3a1.93 1.93 0 1 0 0 3.86A1.93 1.93 0 0 0 4.85 3ZM21 13.66c0-3.85-2.06-5.64-4.8-5.64a4.14 4.14 0 0 0-3.75 2.06V8.2H9.14V21h3.31v-6.34c0-1.67.32-3.29 2.39-3.29 2.04 0 2.06 1.91 2.06 3.4V21H21v-7.34Z"/></svg>
+            View LinkedIn profile
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="avatar">MS</span><span class="number">03</span></div>
+          <h3>Mohammed Moin Riyaz Sultani</h3>
+          <p class="role">Frontend Development</p>
+          <p class="work">Built the customer-facing interface and responsive pages used to explore products, select options, and submit quote requests.</p>
+          <ul class="tags"><li>Frontend</li><li>Responsive UI</li><li>User Experience</li></ul>
+          <!-- Replace this span with a LinkedIn link when the profile URL is available. -->
+          <span class="pending">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.2H3.2V21h3.3V8.2ZM4.85 3a1.93 1.93 0 1 0 0 3.86A1.93 1.93 0 0 0 4.85 3ZM21 13.66c0-3.85-2.06-5.64-4.8-5.64a4.14 4.14 0 0 0-3.75 2.06V8.2H9.14V21h3.31v-6.34c0-1.67.32-3.29 2.39-3.29 2.04 0 2.06 1.91 2.06 3.4V21H21v-7.34Z"/></svg>
+            Profile link coming soon
+          </span>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="avatar">S</span><span class="number">04</span></div>
+          <h3>Simranjit</h3>
+          <p class="role">AI Service &amp; Backend Support</p>
+          <p class="work">Worked on the AI service and contributed as a flexible supporting member for backend development and integration tasks.</p>
+          <ul class="tags"><li>AI Service</li><li>Backend Support</li><li>Integration</li></ul>
+          <!-- Replace this span with a LinkedIn link when the profile URL is available. -->
+          <span class="pending">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.2H3.2V21h3.3V8.2ZM4.85 3a1.93 1.93 0 1 0 0 3.86A1.93 1.93 0 0 0 4.85 3ZM21 13.66c0-3.85-2.06-5.64-4.8-5.64a4.14 4.14 0 0 0-3.75 2.06V8.2H9.14V21h3.31v-6.34c0-1.67.32-3.29 2.39-3.29 2.04 0 2.06 1.91 2.06 3.4V21H21v-7.34Z"/></svg>
+            Profile link coming soon
+          </span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand"><span class="mark">GD</span><span>Gerry's Docks</span></div>
+      <p>Software Development Capstone Project</p>
+      <p>SAIT</p>
+    </div>
+  </footer>
+</body>
+</html>
